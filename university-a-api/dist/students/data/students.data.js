@@ -1,5 +1,61 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.STUDENTS = void 0;
-exports.STUDENTS = [];
+exports.STUDENTS = [
+    {
+        id: 1,
+        matricula: 'UA-2026-001',
+        documento: '777776',
+        nombres: 'Carlos',
+        apellidos: 'Perez',
+        carrera: 'Ingenieria de Sistemas',
+        semestre: 7,
+        promedio: 85,
+        estado: 'ACTIVO',
+    },
+    {
+        id: 2,
+        matricula: 'UA-2026-002',
+        documento: '777777',
+        nombres: 'Maria',
+        apellidos: 'Lopez',
+        carrera: 'Administracion de Empresas',
+        semestre: 5,
+        promedio: 92,
+        estado: 'ACTIVO',
+    },
+    {
+        id: 3,
+        matricula: 'UA-2026-003',
+        documento: '777778',
+        nombres: 'Luis',
+        apellidos: 'Rojas',
+        carrera: 'Ingenieria Industrial',
+        semestre: 3,
+        promedio: 76,
+        estado: 'INACTIVO',
+    },
+    {
+        id: 4,
+        matricula: 'UA-2026-004',
+        documento: '7777769',
+        nombres: 'Ana',
+        apellidos: 'Vargas',
+        carrera: 'Ingenieria de Sistemas',
+        semestre: 10,
+        promedio: 88,
+        estado: 'GRADUADO',
+    },
+    {
+        id: 5,
+        matricula: 'UA-2026-005',
+        documento: '7777765',
+        nombres: 'Mariel',
+        apellidos: 'Condori',
+        carrera: 'Ingenieria de Sistemas',
+        semestre: 2,
+        promedio: 66,
+        estado: 'GRADUADO',
+    },
+];
 //# sourceMappingURL=students.data.js.map

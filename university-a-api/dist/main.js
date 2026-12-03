@@ -6,7 +6,7 @@ async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
     app.setGlobalPrefix('api');
     await app.listen(process.env.PORT ?? 3001);
-    console.log('Universida A API iniciada');
+    console.log('Universidad A API iniciada');
     console.log(await app.getUrl());
 }
 bootstrap();
