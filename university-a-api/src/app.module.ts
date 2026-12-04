@@ -33,8 +33,8 @@ import { StudentsModule } from './students/students.module';
         database: config.getOrThrow<string>('DB_DATABASE',),
 
         autoLoadEntities: true,
-        sychronize:
-          config.get<string>('DB_SYCHRONIZE') === 'true',
+        synchronize:
+          config.get<string>('DB_SYNCHRONIZE') === 'true', //synchronize
       }),
     }),
 StudentsModule
