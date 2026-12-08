@@ -1,40 +1,52 @@
 import { 
+    Inject,
     Injectable,
     NotFoundException,
 } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 
-import { StudentEntity } from './entities/student.entity';
+import { STUDENTS_REPOSITORY } from './repositories/student.repository.interface';
+import type { StudentsRepository } from './repositories/student.repository.interface';
+
+// import { InjectRepository } from '@nestjs/typeorm';
+// import { Repository } from 'typeorm';
+
+// import { StudentEntity } from './entities/student.entity';
 
 
 @Injectable()
-export class StudentsService { 
+// export class StudentsService { 
+//     constructor (
+//         @InjectRepository(StudentEntity)
+//         private readonly repository:
+//         Repository<StudentEntity>
+//     ){}
+export class StudentsService{
     constructor (
-        @InjectRepository(StudentEntity)
+        @Inject(STUDENTS_REPOSITORY)
         private readonly repository:
-        Repository<StudentEntity>
+        StudentsRepository,
     ){}
 
-    FindAll(): Promise<StudentEntity[]>{
-        return this.repository.find();
+    FindAll(){
+        return this.repository.findAll();
     }
     async FindById(id:number){
-        const student = await this.repository.findOneBy({id});
+        const student = await this.repository.findById(id);
         if (!student){
             throw new NotFoundException('Estudiante no encontrado',);
         }
+        return student;
     }
     FindByDocument (documento:string){
-        return this.repository.findBy({documento,});
+        return this.repository.findByDocument(documento,);
     }
 
     FindActive(){
-        return this.repository.findBy({estado:'ACTIVO'});
+        return this.repository.findActive();
     }
 
     async validateEnrollment(matricula:string){
-        const student = await this.repository.findOneBy({matricula});
+        const student = await this.repository.findByEnrollment(matricula);
         if (!student){
             throw new NotFoundException('Matricula no encontrada,');
         }

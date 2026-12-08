@@ -21,7 +21,7 @@ let StudentsController = class StudentsController {
         this.studentsService = studentsService;
     }
     findAll() {
-        return this.studentsService.findAll();
+        return this.studentsService.FindAll();
     }
     findActive() {
         return this.studentsService.FindActive();
