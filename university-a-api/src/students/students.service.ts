@@ -109,8 +109,15 @@ export class StudentsService{
 //         };
 //     }
 // }
+//LOS 5 ENDPOINT
 // Buscar estudiantes por semestre
 // Buscar estudiantes por carrera
 // Listar estudiantes Graduados
 // Consultar estudiantes con promedio igual o superior al solicitado
 // Generar estadistica academica
+
+//Registrar un estudiante
+//Actualizar su semestre http/patch
+//Actualizar estado academico http/patch
+//Consultar estadistica academica
+// consultar por carreras,id,estados 
