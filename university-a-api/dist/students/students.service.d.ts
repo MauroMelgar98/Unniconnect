@@ -1,12 +1,11 @@
-import { Repository } from 'typeorm';
-import { StudentEntity } from './entities/student.entity';
+import type { StudentsRepository } from './repositories/student.repository.interface';
 export declare class StudentsService {
     private readonly repository;
-    constructor(repository: Repository<StudentEntity>);
-    FindAll(): Promise<StudentEntity[]>;
-    FindById(id: number): Promise<StudentEntity>;
-    FindByDocument(documento: string): Promise<StudentEntity[]>;
-    FindActive(): Promise<StudentEntity[]>;
+    constructor(repository: StudentsRepository);
+    FindAll(): Promise<import("./interfaces/student.interface").Student[]>;
+    FindById(id: number): Promise<import("./interfaces/student.interface").Student>;
+    FindByDocument(documento: string): Promise<import("./interfaces/student.interface").Student[]>;
+    FindActive(): Promise<import("./interfaces/student.interface").Student[]>;
     validateEnrollment(matricula: string): Promise<{
         matricula: string;
         estado: "ACTIVO" | "INACTIVO" | "GRADUADO";

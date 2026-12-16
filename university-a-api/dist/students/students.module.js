@@ -12,6 +12,8 @@ const typeorm_1 = require("@nestjs/typeorm");
 const students_controller_1 = require("./students.controller");
 const students_service_1 = require("./students.service");
 const student_entity_1 = require("./entities/student.entity");
+const student_repository_interface_1 = require("./repositories/student.repository.interface");
+const typeorm_students_repository_1 = require("./repositories/typeorm-students.repository");
 let StudentsModule = class StudentsModule {
 };
 exports.StudentsModule = StudentsModule;
@@ -21,7 +23,12 @@ exports.StudentsModule = StudentsModule = __decorate([
             typeorm_1.TypeOrmModule.forFeature([student_entity_1.StudentEntity]),
         ],
         controllers: [students_controller_1.StudentsController],
-        providers: [students_service_1.StudentsService],
+        providers: [students_service_1.StudentsService,
+            {
+                provide: student_repository_interface_1.STUDENTS_REPOSITORY,
+                useClass: typeorm_students_repository_1.TypeOrmStudentRepository,
+            },
+        ],
     })
 ], StudentsModule);
 //# sourceMappingURL=students.module.js.map

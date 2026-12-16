@@ -14,32 +14,30 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.StudentsService = void 0;
 const common_1 = require("@nestjs/common");
-const typeorm_1 = require("@nestjs/typeorm");
-const typeorm_2 = require("typeorm");
-const student_entity_1 = require("./entities/student.entity");
+const student_repository_interface_1 = require("./repositories/student.repository.interface");
 let StudentsService = class StudentsService {
     repository;
     constructor(repository) {
         this.repository = repository;
     }
     FindAll() {
-        return this.repository.find();
+        return this.repository.findAll();
     }
     async FindById(id) {
-        const student = await this.repository.findOneBy({ id });
+        const student = await this.repository.findById(id);
         if (!student) {
             throw new common_1.NotFoundException('Estudiante no encontrado');
         }
         return student;
     }
     FindByDocument(documento) {
-        return this.repository.findBy({ documento, });
+        return this.repository.findByDocument(documento);
     }
     FindActive() {
-        return this.repository.findBy({ estado: 'ACTIVO' });
+        return this.repository.findActive();
     }
     async validateEnrollment(matricula) {
-        const student = await this.repository.findOneBy({ matricula });
+        const student = await this.repository.findByEnrollment(matricula);
         if (!student) {
             throw new common_1.NotFoundException('Matricula no encontrada,');
         }
@@ -53,7 +51,7 @@ let StudentsService = class StudentsService {
 exports.StudentsService = StudentsService;
 exports.StudentsService = StudentsService = __decorate([
     (0, common_1.Injectable)(),
-    __param(0, (0, typeorm_1.InjectRepository)(student_entity_1.StudentEntity)),
-    __metadata("design:paramtypes", [typeorm_2.Repository])
+    __param(0, (0, common_1.Inject)(student_repository_interface_1.STUDENTS_REPOSITORY)),
+    __metadata("design:paramtypes", [Object])
 ], StudentsService);
 //# sourceMappingURL=students.service.js.map
